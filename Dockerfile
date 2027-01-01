@@ -1,5 +1,5 @@
 # Lomberk gateway: REST + remote MCP (/mcp) + optional Slack approvals.
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11.18 /uv /usr/local/bin/uv
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PROJECT_ENVIRONMENT=/opt/venv
@@ -8,7 +8,7 @@ RUN uv sync --frozen --no-dev --extra pro --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev --extra pro --no-editable
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="Lomberk" \
       org.opencontainers.image.description="Every agent write, reversible: an MCP gateway for PostgreSQL" \
       org.opencontainers.image.source="https://github.com/ege-usta/lomberk" \
